@@ -1187,6 +1187,7 @@ dependencies {
     <figure class="code-block"><figcaption><span class="fname">gradle/libs.versions.toml &mdash; version catalog</span></figcaption><pre><code class="hl" data-lang="kts">[versions]
 agp = "8.7.0"
 kotlin = "2.0.21"
+activity = "1.9.3"
 composeBom = "2024.10.01"
 
 [libraries]
@@ -1627,8 +1628,8 @@ fun etaBand(minutes: Int): Band = when {
 }
 
 // composition over nesting:
-val label: (Int) -&gt; String =
-    ::etaBand andThen { band -&gt; band.name.lowercase() }
+// simple function composition (stdlib has no `andThen`; libraries like Arrow provide it):
+val label: (Int) -&gt; String = { minutes -&gt; etaBand(minutes).name.lowercase() }
 
 // real pipelines build from small pure steps + one impure edge (the UI)</code></pre></figure>
 
@@ -1643,7 +1644,7 @@ val label: (Int) -&gt; String =
     }
 }
 
-fun render(r: FetchResult&lt;List&lt;Order&gt;]) = when (r) {
+fun render(r: FetchResult&lt;List&lt;Order&gt;&gt;) = when (r) {
     is FetchResult.Success     -&gt; showList(r.value)
     is FetchResult.Failure.Offline -&gt; showCached()
     is FetchResult.Failure.Http    -&gt; showError("server ${r.code}")
@@ -1782,7 +1783,7 @@ fun render(r: FetchResult&lt;List&lt;Order&gt;]) = when (r) {
         <ol class="dg-steps-list">
           <li data-step="1"><b>Click on Main.</b> The user taps Refresh; the handler runs on the one main thread.</li>
           <li data-step="2"><b>launch.</b> <span class="mono">viewModelScope.launch</span> schedules a coroutine &mdash; a new <em>unit of work</em>, not a new thread.</li>
-          <li data-step="3"><b>Supend point.</b> <span class="mono">fetchOrders()</span> suspends the coroutine and frees the main thread immediately.</li>
+          <li data-step="3"><b>Suspend point.</b> <span class="mono">fetchOrders()</span> suspends the coroutine and frees the main thread immediately.</li>
           <li data-step="4"><b>Hop to IO.</b> <span class="mono">withContext(Dispatchers.IO)</span> moves the blocking network work to the IO pool.</li>
           <li data-step="5"><b>Main stays responsive.</b> While IO works, the main thread renders frames &mdash; no jank, no ANR.</li>
           <li data-step="6"><b>Resume on Main.</b> When the result arrives, the coroutine resumes &mdash; by default on the original context&rsquo;s dispatcher.</li>
@@ -2517,7 +2518,7 @@ lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
           <g class="dg-edge" data-steps="5"><path d="M330 345 C300 370 310 372 352 386"/><path class="head" d="M356 388 L346 383 L348 394 Z"/></g>
           <g class="dg-edge" data-steps="6"><path d="M350 391 L376 391"/><path class="head" d="M380 391 L371 386 L371 396 Z"/></g>
           <!-- destruction marks -->
-          <g class="dg-token" data-at="4"><circle cx="120" cy="245" r="7"/><text x="120" cy="262" text-anchor="middle" font-size="8.5">gone</text></g>
+          <g class="dg-token" data-at="4"><circle cx="120" cy="245" r="7"/><text x="120" y="262" text-anchor="middle" font-size="8.5">gone</text></g>
           <g class="dg-token" data-at="4"><circle cx="245" cy="313" r="7"/><text x="245" y="330" text-anchor="middle" font-size="8.5">gone</text></g>
           <g class="dg-token" data-at="7"><circle cx="395" cy="60" r="7"/><text x="395" y="77" text-anchor="middle" font-size="8.5">returned</text></g>
           <g class="dg-token" data-at="8"><circle cx="540" cy="60" r="7"/><text x="540" y="77" text-anchor="middle" font-size="8.5">re-read</text></g>
@@ -2636,7 +2637,7 @@ fun onOrdersChanged(orders: List&lt;Order&gt;) {
       <div class="ba-side after" data-lang="kotlin">
         <div class="ba-title">&#9679; Compose inside a View app</div>
 <pre><code>// in a Fragment / Activity layout
-&lt;compose.ui.ComposeView
+&lt;androidx.compose.ui.platform.ComposeView
     android:id="@+id/compose_view" .../&gt;
 
 composeView.setContent {
@@ -2867,7 +2868,7 @@ fun SearchBox(
 
 // parent or ViewModel owns the text
 var query by remember { mutableStateOf("") }
-SearchBox(query, query =_) { query = it }</code></pre>
+SearchBox(value = query, onValueChange = { query = it })</code></pre>
       </div>
     </div>
     <p><b>Hoist to the lowest common owner</b> &mdash; the nearest ancestor of all readers/writers &mdash; and no higher. Hoisting everything into one god-ViewModel recreates the god-Activity antipattern. When a value is needed by exactly one leaf component, leave it in the leaf.</p>
@@ -2881,7 +2882,7 @@ fun OrderList(orders: List&lt;Order&gt;) {
     val selectedTotal = orders.filter { it.id in selected.value }.sumOf { it.price }
 
     // BETTER: recomputed only when `selected` changes &mdash; orders is a plain input
-    val selectedTotalD by remember(selected) {
+    val selectedTotalD by remember(orders, selected) {
         derivedStateOf { orders.filter { it.id in selected.value }.sumOf { it.price } }
     }
 }
@@ -3579,8 +3580,8 @@ data class OrderEntity(
     @PrimaryKey val id: String,
     val customer: String,
     val status: String,
-    val etaSeconds: Long,
-    val tripId: String?,
+    @ColumnInfo(name = "eta_seconds") val etaSeconds: Long,
+    @ColumnInfo(name = "trip_id") val tripId: String? = null,
 )
 
 @Dao
@@ -4173,7 +4174,6 @@ NotificationManagerCompat.from(context).notify(42, notification)</code></pre></f
     <h3>Keystore and token storage</h3>
     <figure class="code-block"><figcaption><span class="fname">secure/TokenVault.kt</span></figcaption><pre><code class="hl" data-lang="kotlin">// Encryption + Keystore-backed keys: encrypt tokens before writing them to disk
 class TokenVault(context: Context) {
-    private val prefs = context.getSharedPreferences("vault", MODE_PRIVATE)
     private val masterKey = MasterKey.Builder(context)
         .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)      // hardware-backed where available
         .build()
@@ -4191,7 +4191,7 @@ class TokenVault(context: Context) {
     }
     fun currentAccessToken(): String? = crypto.getString("access", null)
 }</code></pre></figure>
-    <p>The <b>Android Keystore</b> holds keys in secure hardware where available; keys never leave it, so extraction attacks hit hardware instead of prefs files. Encrypt everything that outlives a session &mdash; tokens, PII caches &mdash; and keep the amount you store minimal in the first place.</p>
+    <p>The <b>Android Keystore</b> holds keys in secure hardware where available; keys never leave it, so extraction attacks hit hardware instead of prefs files. Encrypt everything that outlives a session &mdash; tokens, PII caches &mdash; and keep the amount you store minimal in the first place. <em>Note:</em> <span class="mono">androidx.security:security-crypto</span> (<span class="mono">EncryptedSharedPreferences</span>) is deprecated &mdash; for new projects, combine <b>DataStore</b> with <b>Google Tink</b> or direct Keystore-backed AES-GCM encryption.</p>
 
     <h3>Component, intent, backup and WebView security</h3>
     <ul>
@@ -4718,7 +4718,7 @@ expect fun currentTimeMillis(): Long
 actual fun currentTimeMillis(): Long = System.currentTimeMillis()
 
 // iosMain: the actual
-actual fun currentTimeMillis(): Long = NSDate().timeIntervalSince1970.toLong() * 1000</code></pre></figure>
+actual fun currentTimeMillis(): Long = (NSDate().timeIntervalSince1970 * 1000).toLong()</code></pre></figure>
     <p><span class="mono">expect</span> declares a contract every target must <span class="mono">actual</span>-ize. If a target forgets, the build fails &mdash; the seam is compile-time checked, unlike runtime platform checks. Most apps keep the number of expects small; the modern approach wraps platform APIs in small <span class="mono">expect class</span> providers and keeps everything above them in common code.</p>
 
     <h3>What teams actually share</h3>
@@ -4814,7 +4814,7 @@ fun StopMarker(stop: Stop, onRemove: () -&gt; Unit) {
     <figure class="code-block"><figcaption><span class="fname">adaptive.kt</span></figcaption><pre><code class="hl" data-lang="kotlin">@Composable
 fun OrdersDestination(orders: List&lt;Order>) {
     val layout = currentWindowAdaptiveInfo()          // window size class as state
-    if (layout.windowSizeClass.windowWidthSizeClass &gt;= WindowWidthSizeClass.Medium) {
+    if (layout.windowSizeClass.windowWidthSizeClass != WindowWidthSizeClass.COMPACT) {
         ListDetailPaneScaffold(                        // adapts continuously
             list = { OrderListPane(orders) },
             detail = { OrderDetailPane() },
@@ -5083,6 +5083,7 @@ fun OrdersDestination(orders: List&lt;Order>) {
     val connection: Connection = Connection.Online,
     val batteryPct: Int? = null,
     val gpsAccuracy: GpsAccuracy = GpsAccuracy.Good,
+    val trackingUploadPending: Boolean = false,
 ) {
     val banner: Banner? get() = when (connection) {
         Connection.Offline -&gt; Banner.Offline
@@ -5250,6 +5251,7 @@ internal class OfflineFirstTripsRepository(
 class TrackingViewModel @Inject constructor(
     private val trips: TripsRepository,
     private val location: LocationRepository,
+    private val connectivity: ConnectivityObserver,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -6305,7 +6307,13 @@ function buildSearchIndex() {
   if (typeof WORKSHOPS !== 'undefined') WORKSHOPS.forEach(w => {
     SEARCH_INDEX.push({
       id: 'ws-' + w.id, title: w.name, cat: 'workshop', kind: 'workshop',
-      text: [w.problem, w.exec, w.resp, (w.mistakes || []).join(' '), (w.tags || []).join(' ')].join(' ')
+      text: [
+        w.problem || '',
+        w.exec || '',
+        w.resp || '',
+        Array.isArray(w.mistakes) ? w.mistakes.join(' ') : (w.mistakes || ''),
+        Array.isArray(w.tags) ? w.tags.join(' ') : (w.tags || '')
+      ].join(' ')
     });
   });
   if (typeof PLAYBOOK !== 'undefined') PLAYBOOK.forEach(pb => {
@@ -10014,11 +10022,7 @@ function init() {
     enhanceCodeBlocks();
     buildSearchIndex();
   } catch (e) {
-    const msg = document.createElement('pre');
-    msg.style.cssText = 'color:#ff8fa0;background:#12060a;padding:14px;border:1px solid #ff4d6a;border-radius:8px;overflow:auto;font-size:12px';
-    msg.textContent = 'Initialization error: ' + (e && e.stack || e);
-    const main = document.getElementById('main');
-    if (main) main.insertBefore(msg, main.firstChild);
+    console.error('Android Development Mastery initialization failed:', e);
   }
 }
 init();
