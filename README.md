@@ -1,33 +1,66 @@
 <div align="center">
 
-`[ SYSTEM: ONLINE ] █║▌│█│║▌║││█║▌║▌║ [ MEMCARD_1: 8MB ]`
+<img src="assets/banner.svg" alt="CYBER FORMULA LIBRARY - animated ASCII boot screen with gothic manga art" width="860">
 
-# 💿 CYBER FORMULA LIBRARY 💿
-    
-*コンピューターサイエンス公式集 (CS Formula Collection)*
+<br>
 
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-PS2_BLUE-0033aa?style=for-the-badge)](https://manish1710-007.github.io/quick-cs-cheatsheet/)
-[![Tech Stack](https://img.shields.io/badge/TECH-HTML%20%2F%20CSS%20%2F%20JS-00e5ff?style=for-the-badge)](#)
-    
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-GOTH_PS2-1a1024?style=for-the-badge&labelColor=07060c)](https://manish1710-007.github.io/quick-cs-cheatsheet/)
+[![Tech Stack](https://img.shields.io/badge/TECH-HTML%20%2F%20CSS%20%2F%20JS-b9a6d9?style=for-the-badge)](#)
+
 </div>
 
 ---
 
 ## ✦ ABOUT THE DATABASE
 
-A quick, aesthetic cheat sheet and reference guide for core Computer Science subjects. Designed with a heavy early-2000s, PlayStation 2, and Windows Media Player Y2K aesthetic. 
+A quick, aesthetic cheat sheet and reference guide for core Computer Science subjects. Designed with a heavy early-2000s, PlayStation 2, and Windows Media Player Y2K aesthetic, now with a dark gothic manga twist.
 
-No heavy frameworks, no bloated dependencies—just pure HTML, CSS, and vanilla JavaScript nostalgia.
+No heavy frameworks, no bloated dependencies. Just pure HTML, CSS, and vanilla JavaScript nostalgia.
 
 ## ✦ LOADED MODULES
 
-The following memory modules are currently available in the database:
+```text
+┌──────────────────────────────────────────────────────┐
+│  MEMCARD_1                                  [ 8MB ]  │
+├──────────────────────────────────────────────────────┤
+│  ▣ 56 MODULES LOADED          ▰▰▰▰▰▰▰▰▰▰▱▱  GROWING  │
+├──────────────────────────────────────────────────────┤
+│  ▸ Algorithms                                        │
+│  ▸ Compiler Design                                   │
+│  ▸ Computer Networks                                 │
+│  ▸ Organization & Architecture                       │
+│  ▸ Database Management                               │
+│  ▸ Digital Logic                                     │
+│  ▸ Discrete Mathematics                              │
+│  ▸ Disk Paging & Operating Systems                   │
+│  ▸ Theory of Computation                             │
+│  ▸ Programming & Data Structures                     │
+│  ▸ ...more modules incoming                          │
+└──────────────────────────────────────────────────────┘
+```
 
-* **Algorithms** * **Compiler Design** * **Computer Networks** * **Organization & Architecture** * **Database Management** * **Digital Logic** * **Discrete Mathematics** * **Disk Paging & Operating Systems** * **Theory of Computation** * **Programming & Data Structures** ## ✦ HOW TO BOOT THE SYSTEM
+## ✦ HOW TO BOOT THE SYSTEM
 
-**Option 1: Read from Memory Card (Live Site)** Simply visit the live GitHub Pages deployment:  
+**Option 1: Read from Memory Card (Live Site)**
+Visit the live GitHub Pages deployment:
 [► BOOT LIVE SYSTEM HERE](https://manish1710-007.github.io/quick-cs-cheatsheet/)
 
-**Option 2: Run Local Emulation** 1. Clone this repository to your local machine:
+**Option 2: Run Local Emulation**
+
+1. Clone this repository:
    ```bash
    git clone https://github.com/manish1710-007/quick-cs-cheatsheet.git
+   ```
+2. Open the project folder:
+   ```bash
+   cd quick-cs-cheatsheet
+   ```
+3. Open `index.html` in your browser. No build step needed.
+
+---
+
+<div align="center">
+
+`[ END OF FILE ]  █║▌│█│║▌║││█║▌║▌║  [ INSERT DISC TO CONTINUE ]`
+
+</div>
