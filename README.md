@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CYBER FORMULA LIBRARY - animated ASCII boot screen with gothic manga art" width="860">
+<img src="banner.svg" alt="CYBER FORMULA LIBRARY - animated ASCII boot screen with gothic manga art" width="860">
 
 <br>
 
