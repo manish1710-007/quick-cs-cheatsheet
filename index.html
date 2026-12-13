@@ -204,10 +204,13 @@
     .bmc-btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent); transform: skewX(-20deg); animation: bmcShine 3.6s ease-in-out infinite; }
     .bmc-btn:hover { transform: translateY(-2px) scale(1.02); }
     .bmc-btn .cup { font-size: 17px; }
+    .support-grid { display: grid; gap: 8px; }
+    .tea-btn { color: #03170f; border-color: #c9fff0; background: linear-gradient(110deg,#5dffc0,#2fd9a0 45%,#42dcff); box-shadow: 0 0 18px rgba(70,240,190,.4), inset 0 1px rgba(255,255,255,.6); animation-name: teaPulse; animation-delay: 1.3s; }
+    @keyframes teaPulse { 0%,100% { box-shadow: 0 0 14px rgba(70,240,190,.3), inset 0 1px rgba(255,255,255,.6); } 50% { box-shadow: 0 0 28px rgba(70,240,190,.75), inset 0 1px rgba(255,255,255,.6); } }
     .support-note { margin-top: 7px; text-align: center; color: #7fa6cc; font: 8px 'Space Mono',monospace; letter-spacing: 1px; }
     @keyframes bmcPulse { 0%,100% { box-shadow: 0 0 14px rgba(255,190,60,.35), inset 0 1px rgba(255,255,255,.6); } 50% { box-shadow: 0 0 28px rgba(255,190,60,.8), inset 0 1px rgba(255,255,255,.6); } }
     @keyframes bmcShine { 0%,55% { left: -60%; } 100% { left: 140%; } }
-    @media (max-width: 560px) { .support-box { padding: 7px 9px 8px; } .bmc-btn { padding: 8px; font-size: 10px; } .support-note { display: none; } }
+    @media (max-width: 560px) { .support-box { padding: 7px 9px 8px; } .support-grid { grid-template-columns: 1fr 1fr; gap: 6px; } .bmc-btn { padding: 8px 4px; font-size: 9px; gap: 5px; letter-spacing: .5px; } .bmc-btn .cup { font-size: 14px; } .support-note { display: none; } }
 
     @media (max-width: 760px) {
       :root { --sidebar-width: 205px; }
@@ -324,7 +327,10 @@
       </ul>
     </div>
     <div class="support-box">
-      <a class="bmc-btn" href="https://buymeacoffee.com/neo1710" target="_blank" rel="noopener noreferrer"><span class="cup">☕</span> Buy me a coffee</a>
+      <div class="support-grid">
+        <a class="bmc-btn" href="https://buymeacoffee.com/neo1710" target="_blank" rel="noopener noreferrer"><span class="cup">☕</span> Buy me a coffee</a>
+        <a class="bmc-btn tea-btn" href="https://buymeatea.in/neo1710" target="_blank" rel="noopener noreferrer"><span class="cup">🍵</span> Buy me a tea · UPI</a>
+      </div>
       <div class="support-note">// FUEL THE ARCHIVE</div>
     </div>
   </aside>
