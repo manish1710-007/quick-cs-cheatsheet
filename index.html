@@ -190,6 +190,25 @@
     .wp-option.active::after { content: "✓ SELECTED"; position: absolute; top: 6px; right: 6px; padding: 3px 5px; color: #00132a; background: #a5f3ff; font: 8px 'Space Mono',monospace; }
     .wp-label { position: absolute; inset: auto 0 0; padding: 17px 8px 7px; color: white; background: linear-gradient(transparent,rgba(0,5,20,.92)); font: 700 11px 'Rajdhani',sans-serif; letter-spacing: 1.1px; text-transform: uppercase; }
 
+    /* Buy Me a Coffee */
+    .support-box { padding: 11px 12px 13px; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(4,12,34,.6), rgba(3,8,24,.95)); }
+    .bmc-btn {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 11px 12px; text-decoration: none; overflow: hidden;
+      color: #1a1100; border: 1px solid #fff3b0;
+      background: linear-gradient(110deg,#ffd84a,#ffb02e 45%,#ff7ad9);
+      font: 800 12px 'Orbitron',sans-serif; letter-spacing: 1.2px; text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(255,190,60,.45), inset 0 1px rgba(255,255,255,.6);
+      animation: bmcPulse 2.6s ease-in-out infinite; transition: transform .18s ease;
+    }
+    .bmc-btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent); transform: skewX(-20deg); animation: bmcShine 3.6s ease-in-out infinite; }
+    .bmc-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .bmc-btn .cup { font-size: 17px; }
+    .support-note { margin-top: 7px; text-align: center; color: #7fa6cc; font: 8px 'Space Mono',monospace; letter-spacing: 1px; }
+    @keyframes bmcPulse { 0%,100% { box-shadow: 0 0 14px rgba(255,190,60,.35), inset 0 1px rgba(255,255,255,.6); } 50% { box-shadow: 0 0 28px rgba(255,190,60,.8), inset 0 1px rgba(255,255,255,.6); } }
+    @keyframes bmcShine { 0%,55% { left: -60%; } 100% { left: 140%; } }
+    @media (max-width: 560px) { .support-box { padding: 7px 9px 8px; } .bmc-btn { padding: 8px; font-size: 10px; } .support-note { display: none; } }
+
     @media (max-width: 760px) {
       :root { --sidebar-width: 205px; }
       .main-content { padding: 7px; }
@@ -303,6 +322,10 @@
         <li><button onclick="loadPage('files/binary_hex_bitwise_guide.html')">Binary Hex Bitwise Guide</button></li>
         
       </ul>
+    </div>
+    <div class="support-box">
+      <a class="bmc-btn" href="https://buymeacoffee.com/neo1710" target="_blank" rel="noopener noreferrer"><span class="cup">☕</span> Buy me a coffee</a>
+      <div class="support-note">// FUEL THE ARCHIVE</div>
     </div>
   </aside>
 
