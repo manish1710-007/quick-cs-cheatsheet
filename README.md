@@ -23,7 +23,7 @@ No heavy frameworks, no bloated dependencies. Just pure HTML, CSS, and vanilla J
 ┌──────────────────────────────────────────────────────┐
 │  MEMCARD_1                                  [ 8MB ]  │
 ├──────────────────────────────────────────────────────┤
-│  ▣ 64 MODULES LOADED          ▰▰▰▰▰▰▰▰▰▰▱▱  GROWING  │
+│  ▣ 71 MODULES LOADED          ▰▰▰▰▰▰▰▰▰▰▱▱  GROWING  │
 ├──────────────────────────────────────────────────────┤
 │  ▸ Algorithms                                        │
 │  ▸ Compiler Design                                   │
